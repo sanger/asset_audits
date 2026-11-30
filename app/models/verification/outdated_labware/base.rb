@@ -43,7 +43,7 @@ class Verification::OutdatedLabware::Base < Verification::Base
     super
   end
 
-  # rubocop:disable Naming/MemoizedInstanceVariableName
+  # rubocop:disable-next Naming/MemoizedInstanceVariableName
   def create_or_get_process_plate(params)
     params[:source_plates] = scanned_values.flatten.join(" ")
     @process_plate ||=
@@ -57,5 +57,4 @@ class Verification::OutdatedLabware::Base < Verification::Base
         metadata: metadata(params)
       )
   end
-  # rubocop:enable Naming/MemoizedInstanceVariableName
 end

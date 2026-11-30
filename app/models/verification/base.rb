@@ -52,7 +52,7 @@ class Verification::Base
     ]
   end
 
-  # rubocop:disable Naming/MemoizedInstanceVariableName
+  # rubocop:disable-next Naming/MemoizedInstanceVariableName
   def create_or_get_process_plate(params)
     @process_plate ||=
       ProcessPlate.new(
@@ -65,7 +65,6 @@ class Verification::Base
         metadata: metadata(params)
       )
   end
-  # rubocop:enable Naming/MemoizedInstanceVariableName
 
   def validate_and_create_audits?(params)
     create_or_get_process_plate(params)

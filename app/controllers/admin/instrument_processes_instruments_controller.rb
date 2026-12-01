@@ -14,7 +14,7 @@ class Admin::InstrumentProcessesInstrumentsController < ApplicationController
   end
 
   def destroy
-    instrument_process_link = InstrumentProcessesInstrument.find(params[:id])
+    instrument_process_link = InstrumentProcessesInstrument.find(params.expect(:id))
     instrument = instrument_process_link.instrument
     instrument_process_link.destroy
     respond_to do |format|

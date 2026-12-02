@@ -14,7 +14,7 @@ class Admin::BedsController < ApplicationController
   end
 
   def destroy
-    bed = Bed.find(params[:id])
+    bed = Bed.find(params.expect(:id))
     instrument = bed.instrument
     bed.destroy
     respond_to do |format|
@@ -24,6 +24,6 @@ class Admin::BedsController < ApplicationController
   end
 
   def bed_params
-    params.require(:bed).permit(:name, :bed_number, :barcode, :instrument_id)
+    params.expect(bed: %i[name bed_number barcode instrument_id])
   end
 end

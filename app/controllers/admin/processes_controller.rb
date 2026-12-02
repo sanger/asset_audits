@@ -13,7 +13,7 @@ class Admin::ProcessesController < ApplicationController
   end
 
   def edit
-    @process = InstrumentProcess.find(params[:id])
+    @process = InstrumentProcess.find(params.expect(:id))
   end
 
   def create
@@ -31,7 +31,7 @@ class Admin::ProcessesController < ApplicationController
   end
 
   def update
-    process = InstrumentProcess.find(params[:id])
+    process = InstrumentProcess.find(params.expect(:id))
 
     respond_to do |format|
       if process.update(instrument_process_params)
@@ -45,7 +45,7 @@ class Admin::ProcessesController < ApplicationController
   end
 
   def destroy
-    process = InstrumentProcess.find(params[:id])
+    process = InstrumentProcess.find(params.expect(:id))
     process.destroy
 
     # also remove links
@@ -59,6 +59,6 @@ class Admin::ProcessesController < ApplicationController
   private
 
   def instrument_process_params
-    params.require(:instrument_process).permit(:name, :key)
+    params.expect(instrument_process: %i[name key])
   end
 end

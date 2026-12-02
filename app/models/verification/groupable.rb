@@ -51,7 +51,7 @@ module Verification::Groupable
     end
 
     # rubocop:todo Metrics/AbcSize
-    # rubocop:todo Metrics/MethodLength
+    # rubocop:todo-next Metrics/MethodLength
     def transfer_groups # rubocop:todo Metrics/AbcSize, Metrics/MethodLength
       transfers
         .pluck(:group)
@@ -68,7 +68,6 @@ module Verification::Groupable
           end
         end
     end
-    # rubocop:enable Metrics/MethodLength
     # rubocop:enable Metrics/AbcSize
   end
 end

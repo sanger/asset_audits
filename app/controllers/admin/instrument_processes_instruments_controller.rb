@@ -14,7 +14,7 @@ class Admin::InstrumentProcessesInstrumentsController < ApplicationController
   end
 
   def destroy
-    instrument_process_link = InstrumentProcessesInstrument.find(params[:id])
+    instrument_process_link = InstrumentProcessesInstrument.find(params.expect(:id))
     instrument = instrument_process_link.instrument
     instrument_process_link.destroy
     respond_to do |format|
@@ -26,11 +26,8 @@ class Admin::InstrumentProcessesInstrumentsController < ApplicationController
   private
 
   def permitted_params
-    params.require(:instrument_processes_instrument).permit(
-      :instrument_process_id,
-      :instrument_id,
-      :witness,
-      :bed_verification_type
+    params.expect(
+      instrument_processes_instrument: %i[instrument_process_id instrument_id witness bed_verification_type]
     )
   end
 end

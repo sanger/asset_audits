@@ -6,7 +6,7 @@ module Verification::Validator::LabwareValidation
   LABWARE_PURPOSE_ERROR = "The labware %s can't be destroyed because it's a %s"
   LABWARE_LIFESPAN_ERROR = "The labware %s is less than %s days old"
 
-  # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
+  # rubocop:disable-next Metrics/AbcSize, Metrics/MethodLength
   def validate_labware_list(record, labware_list)
     if labware_list.blank?
       record.errors.add(:base, NO_LABWARE_FOUND)
@@ -24,7 +24,6 @@ module Verification::Validator::LabwareValidation
       end
     end
   end
-  # rubocop:enable Metrics/AbcSize, Metrics/MethodLength
 
   private
 

@@ -6,7 +6,7 @@ class Admin::InstrumentsController < ApplicationController
   end
 
   def show
-    @instrument = Instrument.find(params[:id])
+    @instrument = Instrument.find(params.expect(:id))
   end
 
   def new
@@ -14,7 +14,7 @@ class Admin::InstrumentsController < ApplicationController
   end
 
   def edit
-    @instrument = Instrument.find(params[:id])
+    @instrument = Instrument.find(params.expect(:id))
   end
   def create
     instrument = Instrument.new(instrument_params)
@@ -30,7 +30,7 @@ class Admin::InstrumentsController < ApplicationController
   end
 
   def update
-    instrument = Instrument.find(params[:id])
+    instrument = Instrument.find(params.expect(:id))
     respond_to do |format|
       if instrument.update(instrument_params)
         flash[:notice] = "Updated instrument"
@@ -43,7 +43,7 @@ class Admin::InstrumentsController < ApplicationController
   end
 
   def destroy
-    instrument = Instrument.find(params[:id])
+    instrument = Instrument.find(params.expect(:id))
     instrument.destroy
 
     # also remove links
@@ -56,6 +56,6 @@ class Admin::InstrumentsController < ApplicationController
   private
 
   def instrument_params
-    params.require(:instrument).permit(:name, :barcode)
+    params.expect(instrument: %i[name barcode])
   end
 end
